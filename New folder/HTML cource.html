@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Full Mastery | የ HTML5 የተሟላ መመሪያ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #06b6d4;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --border: rgba(99, 102, 241, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: 0.3s ease; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.8; }
+
+        /* Navigation */
+        header {
+            background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(10px);
+            padding: 15px 5%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary);
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--secondary); letter-spacing: 1px; }
+        
+        .lang-switcher { display: flex; background: #000; padding: 5px; border-radius: 12px; }
+        .lang-switcher button { 
+            padding: 8px 25px; border: none; border-radius: 8px; cursor: pointer; 
+            font-weight: bold; background: transparent; color: var(--text-muted);
+        }
+        .lang-switcher button.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); }
+
+        /* Hero Section */
+        .hero { padding: 140px 5% 40px; text-align: center; background: radial-gradient(circle at top, rgba(99, 102, 241, 0.1) 0%, transparent 70%); }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); }
+
+        /* Search Bar */
+        .search-container { max-width: 650px; margin: 30px auto; position: relative; }
+        #search { 
+            width: 100%; padding: 18px 60px; border-radius: 15px; border: 1px solid var(--border); 
+            background: var(--card-bg); color: white; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .search-container i { position: absolute; left: 25px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.2rem; }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 20px 20px 100px; }
+
+        /* Lesson Card */
+        .lesson-card {
+            background: var(--card-bg); border-radius: 25px; padding: 40px; margin-bottom: 50px;
+            border: 1px solid var(--border); box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .lesson-card h2 { font-size: 1.8rem; color: var(--secondary); margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .category-desc { margin-bottom: 25px; font-style: italic; color: var(--text-muted); }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        table { width: 100%; border-collapse: collapse; background: rgba(0,0,0,0.2); }
+        th { text-align: left; padding: 15px; background: rgba(99, 102, 241, 0.1); color: var(--accent); font-weight: 700; }
+        td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        code { background: #000; color: #f472b6; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-family: 'Consolas', monospace; }
+
+        /* Content Toggling */
+        .am-view, .en-view { display: none; }
+        .active-view { display: block; }
+
+        .note-box { background: rgba(239, 68, 68, 0.1); border-left: 5px solid var(--danger); padding: 25px; border-radius: 12px; margin-top: 40px; }
+        .note-box b { color: var(--danger); font-size: 1.2rem; }
+
+        footer { text-align: center; padding: 60px; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .lesson-card { padding: 25px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HTML5 ENCYCLOPEDIA</div>
+        <div class="lang-switcher">
+            <button id="am-btn" class="active" onclick="toggleLang('am')">አማርኛ</button>
+            <button id="en-btn" onclick="toggleLang('en')">English</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="am-view active-view">
+            <h1>የ HTML5 ሙሉ የመማሪያ መመሪያ</h1>
+            <p>ሁሉንም ታጎች ከመግለጫቸው ጋር እዚህ ያግኙ</p>
+        </div>
+        <div class="en-view">
+            <h1>HTML5 Full Mastery Guide</h1>
+            <p>Find all HTML tags and their full descriptions here</p>
+        </div>
+
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search" placeholder="ታግ ወይም መግለጫ ይፈልጉ... (Search tags...)" onkeyup="filterContent()">
+        </div>
+    </div>
+
+    <main id="main-content">
+        
+        <div class="lesson-card">
+            <div class="am-view active-view">
+                <h2>1. የሰነድ መዋቅር እና ሜታዳታ (Document Structure and Metadata)</h2>
+                <p class="category-desc">እነዚህ ታጎች የድረ-ገጹን ዋና አጽም የሚወስኑ እና ለብሮውዘር እንዲሁም ለፍለጋ ሞተሮች መረጃ የሚሰጡ ናቸው።</p>
+            </div>
+            <div class="en-view">
+                <h2>1. Document Structure and Metadata</h2>
+                <p class="category-desc">These tags define the skeleton of the page and provide information to browsers and search engines.</p>
+            </div>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ታግ (Tag)</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>&lt;html&gt;</code></td><td class="am-view active-view">የ HTML ሰነድ መጀመሪያ እና መጨረሻ (root element)።</td><td class="en-view">The root element that wraps the entire HTML document.</td></tr>
+                        <tr><td><code>&lt;head&gt;</code></td><td class="am-view active-view">ስለ ድረ-ገጹ መረጃዎችን (metadata)፣ የቅጥ (CSS) እና የስክሪፕት ፋይሎችን ይይዛል።</td><td class="en-view">Contains metadata, titles, and links to scripts/styles.</td></tr>
+                        <tr><td><code>&lt;title&gt;</code></td><td class="am-view active-view">የድረ-ገጹን ርዕስ ይገልጻል (በብሮውዘር ታብ ላይ የሚታየው)።</td><td class="en-view">Defines the title shown on the browser tab.</td></tr>
+                        <tr><td><code>&lt;meta&gt;</code></td><td class="am-view active-view">እንደ የፊደላት አይነት (character set) እና ቁልፍ ቃላትን ያሉ መረጃዎችን ይይዛል።</td><td class="en-view">Stores metadata like character sets and keywords.</td></tr>
+                        <tr><td><code>&lt;link&gt;</code></td><td class="am-view active-view">ከውጭ ያሉ ፋይሎችን (ለምሳሌ CSS) ለማገናኘት ያገለግላል።</td><td class="en-view">Links external resources like CSS files.</td></tr>
+                        <tr><td><code>&lt;style&gt;</code></td><td class="am-view active-view">የገጹን የውበት ቅጥ (CSS) በሰነዱ ውስጥ ለመጻፍ ያገለግላል።</td><td class="en-view">Used to write internal CSS directly in the document.</td></tr>
+                        <tr><td><code>&lt;body&gt;</code></td><td class="am-view active-view">በድረ-ገጹ ላይ የሚታዩ ማናቸውንም ይዘቶች በሙሉ ይይዛል።</td><td class="en-view">Contains all visible content on the webpage.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view">
+                <h2>2. ክፍፍል እና አቀማመጥ (Sectioning and Layout)</h2>
+                <p class="category-desc">እነዚህ ታጎች ገጹን ወደ ተለያዩ ትርጉም ያላቸው ክፍሎች ለመከፋፈል ያገለግላሉ።</p>
+            </div>
+            <div class="en-view">
+                <h2>2. Sectioning and Layout</h2>
+                <p class="category-desc">Semantic tags used to divide the page into logical regions.</p>
+            </div>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ታግ (Tag)</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>&lt;header&gt;</code></td><td class="am-view active-view">የድረ-ገጹን ወይም የአንድን ክፍል መግቢያ/ራስጌ ይገልጻል።</td><td class="en-view">Defines a header for the page or a section.</td></tr>
+                        <tr><td><code>&lt;nav&gt;</code></td><td class="am-view active-view">የመቀያየሪያ ሊንኮችን (navigation links) ይይዛል።</td><td class="en-view">Contains navigation links for the site.</td></tr>
+                        <tr><td><code>&lt;main&gt;</code></td><td class="am-view active-view">የድረ-ገጹን ዋና እና ወሳኝ ይዘት ይገልጻል።</td><td class="en-view">Identifies the central unique content of the page.</td></tr>
+                        <tr><td><code>&lt;section&gt;</code></td><td class="am-view active-view">አንድን ወጥ የሆነ የይዘት ክፍል ለመለየት ያገለግላል።</td><td class="en-view">Defines a generic standalone thematic section.</td></tr>
+                        <tr><td><code>&lt;article&gt;</code></td><td class="am-view active-view">ራሱን የቻለ ይዘትን (ለምሳሌ የዜና ጽሁፍ) ለመለየት ያገለግላል።</td><td class="en-view">Represents self-contained content like a blog post.</td></tr>
+                        <tr><td><code>&lt;aside&gt;</code></td><td class="am-view active-view">ከዋናው ይዘት ጎን የሚቀመጡ ተጓዳኝ መረጃዎችን (sidebars) ይይዛል።</td><td class="en-view">Content aside from the main content (e.g., sidebars).</td></tr>
+                        <tr><td><code>&lt;footer&gt;</code></td><td class="am-view active-view">የድረ-ገጹን ግርጌ (መዝጊያ) ይገልጻል።</td><td class="en-view">Defines the footer of a page or section.</td></tr>
+                        <tr><td><code>&lt;h1&gt;-&lt;h6&gt;</code></td><td class="am-view active-view">የርዕስ ደረጃዎች፤ ከትልቅ (h1) እስከ ትንሹ (h6)።</td><td class="en-view">Heading levels from largest (h1) to smallest (h6).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view">
+                <h2>3. ይዘትን በቡድን ማደራጀት (Grouping Content)</h2>
+                <p class="category-desc">እነዚህ ታጎች ጽሁፎችን እና ሌሎች ነገሮችን በቡድን ለማደራጀት ይረዳሉ።</p>
+            </div>
+            <div class="en-view">
+                <h2>3. Grouping Content</h2>
+                <p class="category-desc">Tags for organizing text and elements into logical groups.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ታግ (Tag)</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>&lt;div&gt;</code></td><td class="am-view active-view">ይዘቶችን ለመሰብሰብ እና ስታይል ለመስጠት የሚያገለግል አጠቃላይ መያዣ።</td><td class="en-view">Generic block container for grouping and styling.</td></tr>
+                        <tr><td><code>&lt;p&gt;</code></td><td class="am-view active-view">አንቀጽ (paragraph) ለመፍጠር ያገለግላል።</td><td class="en-view">Used to define a text paragraph.</td></tr>
+                        <tr><td><code>&lt;hr&gt;</code></td><td class="am-view active-view">በይዘቶች መካከል መስመር በማስመር ክፍፍልን ያሳያል።</td><td class="en-view">Horizontal rule used to separate sections visually.</td></tr>
+                        <tr><td><code>&lt;ul&gt;</code></td><td class="am-view active-view">ቅደም ተከተል የሌለው (በነጥብ የሚገለጽ) ዝርዝር።</td><td class="en-view">Defines an unordered (bulleted) list.</td></tr>
+                        <tr><td><code>&lt;ol&gt;</code></td><td class="am-view active-view">ቅደም ተከተል ያለው (በቁጥር የሚገለጽ) ዝርዝር።</td><td class="en-view">Defines an ordered (numbered) list.</td></tr>
+                        <tr><td><code>&lt;li&gt;</code></td><td class="am-view active-view">በዝርዝር ውስጥ ያለ አንድ ነጥብ።</td><td class="en-view">Represents an individual item in a list.</td></tr>
+                        <tr><td><code>&lt;figure&gt;</code></td><td class="am-view active-view">እንደ ምስል ያሉ እና መግለጫ ያላቸው ይዘቶችን ለመያዝ።</td><td class="en-view">Container for media items with optional captions.</td></tr>
+                        <tr><td><code>&lt;figcaption&gt;</code></td><td class="am-view active-view">ለ &lt;figure&gt; የሚሰጥ መግለጫ ወይም ርዕስ።</td><td class="en-view">Provides a caption or title for a figure element.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view"><h2>4. የጽሁፍ ደረጃ ትርጉሞች (Text-Level Semantics)</h2></div>
+            <div class="en-view"><h2>4. Text-Level Semantics</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tag</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;a&gt;</code></td><td class="am-view active-view">ሌላ ድረ-ገጽ የሚያገናኝ ሊንክ (hyperlink)</td><td class="en-view">Creates a clickable hyperlink to another URL.</td></tr>
+                        <tr><td><code>&lt;strong&gt;</code></td><td class="am-view active-view">ወሳኝ ጽሁፍን ለማሳየት (ጎልቶ/bold ይታያል)።</td><td class="en-view">Indicates strong importance (renders in bold).</td></tr>
+                        <tr><td><code>&lt;em&gt;</code></td><td class="am-view active-view">አጽንኦት የተሰጠው ጽሁፍ (ጋደም ብሎ/italic ይታያል)።</td><td class="en-view">Emphasized text (renders in italics).</td></tr>
+                        <tr><td><code>&lt;span&gt;</code></td><td class="am-view active-view">ለአንድ የጽሁፍ ክፍል ብቻ ልዩ ስታይል መስጫ።</td><td class="en-view">Inline container used for styling specific text.</td></tr>
+                        <tr><td><code>&lt;br&gt;</code></td><td class="am-view active-view">አዲስ መስመር ለመጀመር (line break)።</td><td class="en-view">Forces a line break within text content.</td></tr>
+                        <tr><td><code>&lt;code&gt;</code></td><td class="am-view active-view">የኮምፒውተር ኮድ ቁርጥራጭን ለማሳየት።</td><td class="en-view">Displays a snippet of computer code.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view"><h2>5. ሚዲያ እና የተካተቱ ይዘቶች (Media and Embedded Content)</h2></div>
+            <div class="en-view"><h2>5. Media and Embedded Content</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tag</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;img&gt;</code></td><td class="am-view active-view">ምስልን ለማስገባት።</td><td class="en-view">Embeds an image into the document.</td></tr>
+                        <tr><td><code>&lt;audio&gt;</code></td><td class="am-view active-view">የድምጽ ፋይሎችን ለማጫወት።</td><td class="en-view">Embeds a sound player for audio files.</td></tr>
+                        <tr><td><code>&lt;video&gt;</code></td><td class="am-view active-view">ቪዲዮዎችን ለማሳየት።</td><td class="en-view">Embeds a video player for media files.</td></tr>
+                        <tr><td><code>&lt;iframe&gt;</code></td><td class="am-view active-view">ሌላ ድረ-ገጽን አሁን ባለንበት ገጽ ውስጥ ለመክተት።</td><td class="en-view">Embeds another webpage inside the current one.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view"><h2>6. ቅጾች እና ግብዓቶች (Forms and Input)</h2></div>
+            <div class="en-view"><h2>6. Forms and Input</h2></div>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tag</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;form&gt;</code></td><td class="am-view active-view">የቅጹን መጀመሪያ እና መጨረሻ ይገልጻል።</td><td class="en-view">Defines the start and end of a data form.</td></tr>
+                        <tr><td><code>&lt;input&gt;</code></td><td class="am-view active-view">መረጃ መጻፊያ ሳጥን (ጽሁፍ፣ ፓስዎርድ፣ ወዘተ)።</td><td class="en-view">An input field for users (text, passwords, etc.).</td></tr>
+                        <tr><td><code>&lt;button&gt;</code></td><td class="am-view active-view">የሚጫን ቁልፍ።</td><td class="en-view">A clickable button to submit or act.</td></tr>
+                        <tr><td><code>&lt;textarea&gt;</code></td><td class="am-view active-view">ረጅም ጽሁፍ መጻፊያ ሳጥን።</td><td class="en-view">A multi-line text input area.</td></tr>
+                        <tr><td><code>&lt;label&gt;</code></td><td class="am-view active-view">ለአንድ ግብዓት (input) የሚሰጥ ስያሜ።</td><td class="en-view">Defines a label for an input element.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view"><h2>7. ሰንጠረዦች (Tables)</h2></div>
+            <div class="en-view"><h2>7. Tables</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tag</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;table&gt;</code></td><td class="am-view active-view">የሰንጠረዡ መያዣ።</td><td class="en-view">The root container for a table.</td></tr>
+                        <tr><td><code>&lt;tr&gt;</code></td><td class="am-view active-view">የሰንጠረዥ ረድፍ (row)።</td><td class="en-view">Defines a horizontal row in a table.</td></tr>
+                        <tr><td><code>&lt;th&gt;</code></td><td class="am-view active-view">የሰንጠረዥ አርዕስት (header cell)።</td><td class="en-view">Defines a header cell for a table column.</td></tr>
+                        <tr><td><code>&lt;td&gt;</code></td><td class="am-view active-view">የሰንጠረዥ መረጃ መያዣ (data cell)።</td><td class="en-view">Defines a standard data cell in a table.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="am-view active-view"><h2>8. በይነተገናኝ አካላት (Interactive Elements)</h2></div>
+            <div class="en-view"><h2>8. Interactive Elements</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tag</th><th class="am-view active-view">መግለጫ</th><th class="en-view">Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>&lt;details&gt;</code></td><td class="am-view active-view">ተጠቃሚው ሲጫነው የሚከፈት መረጃ።</td><td class="en-view">A widget for showing/hiding extra information.</td></tr>
+                        <tr><td><code>&lt;summary&gt;</code></td><td class="am-view active-view">ለ &lt;details&gt; የሚሰጥ አጭር ርዕስ።</td><td class="en-view">Provides a visible heading for details.</td></tr>
+                        <tr><td><code>&lt;dialog&gt;</code></td><td class="am-view active-view">የመልዕክት ሳጥን ወይም ሞዳል (modal)።</td><td class="en-view">Defines a dialog box or modal window.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="note-box">
+            <div class="am-view active-view">
+                <b>ማሳሰቢያ፦</b> እንደ <code>&lt;font&gt;</code>፣ <code>&lt;center&gt;</code> እና <code>&lt;marquee&gt;</code> ያሉ ታጎች በአሁኑ ጊዜ ጊዜ ያለፈባቸው (deprecated) ስለሆኑ፤ በእነሱ ፈንታ <b>CSS</b> መጠቀም ይመከራል።
+            </div>
+            <div class="en-view">
+                <b>Note:</b> Tags like <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, and <code>&lt;marquee&gt;</code> are now <b>deprecated</b>. It is recommended to use <b>CSS</b> instead.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HTML5 Full mastery Course | Powered by Gemini</p>
+    </footer>
+
+    <script>
+        function toggleLang(lang) {
+            document.querySelectorAll('.am-view').forEach(el => el.classList.toggle('active-view', lang === 'am'));
+            document.querySelectorAll('.en-view').forEach(el => el.classList.toggle('active-view', lang === 'en'));
+            document.getElementById('am-btn').classList.toggle('active', lang === 'am');
+            document.getElementById('en-btn').classList.toggle('active', lang === 'en');
+        }
+
+        function filterContent() {
+            let input = document.getElementById('search').value.toLowerCase();
+            let cards = document.querySelectorAll('.lesson-card');
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+</body>
+</html>
